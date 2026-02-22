@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DYP JOBS | Find Your Next Opportunity</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav id="navbar" class="scrolled">
+        <a href="index.html" class="logo">DYP JOBS.</a>
+        <ul class="nav-links">
+            <li><a href="jobs.html" class="active">Jobs</a></li>
+            <li><a href="prep.html">Preparation</a></li>
+            <li><a href="companies.html">Companies</a></li>
+            <li><a href="dsa.html">DSA Sheet</a></li>
+        </ul>
+        <div class="nav-actions" style="display: flex; align-items: center; gap: 1rem;">
+            <button id="theme-toggle" class="btn-outline"
+                style="padding: 0.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i id="theme-icon" data-lucide="sun" style="width: 20px; height: 20px;"></i>
+            </button>
+            <button id="menu-btn" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+            <button id="authBtn" class="btn-cta" onclick="handleNavAuth()">Sign In</button>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <div class="search-bar glass"
+            style="margin-top: 4rem; padding: 1rem 2rem; border-radius: 50px; display: flex; align-items: center; gap: 1rem;">
+            <i data-lucide="search" style="color: var(--text-secondary);"></i>
+            <input type="text" id="jobSearch" placeholder="Search by job title, company, or keywords..."
+                style="background: transparent; border: none; color: white; width: 100%; outline: none; font-size: 1.1rem;">
+        </div>
+
+        <div class="jobs-container">
+            <aside class="filters-sidebar glass">
+                <div class="filter-group">
+                    <h4>Job Type</h4>
+                    <label class="filter-option">
+                        <input type="checkbox" name="type" value="Full-time"> Full-time
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="type" value="Internship"> Internship
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="type" value="Remote"> Remote
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="Frontend"> Frontend
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="Backend"> Backend
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="Fullstack"> Fullstack
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="Data Science"> Data Science
+                    </label>
+                </div>
+            </aside>
+
+            <div class="job-list" id="jobList">
+                <!-- Jobs will be injected here by JS -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="section glass" style="margin-top: 4rem; padding: 4rem 2rem; text-align: center; border-radius: 0;">
+        <div class="logo" style="margin-bottom: 1.5rem;">DYP JOBS.</div>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Empowering the next generation of tech talent.</p>
+        <div class="nav-links" style="display: flex; justify-content: center; margin-bottom: 2rem;">
+            <a href="jobs.html">Jobs</a>
+            <a href="prep.html">Prep</a>
+            <a href="companies.html">Companies</a>
+            <a href="dsa.html">DSA Sheet</a>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-secondary);">© 2026 DYP JOBS. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Sample Job Data
+        const jobs = [
+            { id: 1, title: 'Software Engineer', company: 'Google', location: 'Mountain View, CA', salary: '$120k - $180k', type: 'Full-time', category: 'Backend', logo: 'G' },
+            { id: 2, title: 'Frontend Developer', company: 'Meta', location: 'Remote', salary: '$110k - $160k', type: 'Remote', category: 'Frontend', logo: 'M' },
+            { id: 3, title: 'Fullstack Intern', company: 'Amazon', location: 'Seattle, WA', salary: '$6k - $8k/mo', type: 'Internship', category: 'Fullstack', logo: 'A' },
+            { id: 4, title: 'Data Scientist', company: 'Microsoft', location: 'Redmond, WA', salary: '$130k - $190k', type: 'Full-time', category: 'Data Science', logo: 'M' },
+            { id: 5, title: 'React Developer', company: 'Netflix', location: 'Los Gatos, CA', salary: '$150k - $220k', type: 'Full-time', category: 'Frontend', logo: 'N' },
+        ];
+
+        function renderJobs(filteredJobs) {
+            const container = document.getElementById('jobList');
+            container.innerHTML = filteredJobs.map(job => `
+        <div class="job-card glass">
+          <div class="job-info">
+            <div class="company-logo">${job.logo}</div>
+            <div class="job-details">
+              <h3>${job.title}</h3>
+              <div class="job-meta">
+                <span><i data-lucide="building"></i> ${job.company}</span>
+                <span><i data-lucide="map-pin"></i> ${job.location}</span>
+                <span><i data-lucide="dollar-sign"></i> ${job.salary}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
+            <span class="job-badge">${job.type}</span>
+            <button class="btn-cta" style="padding: 0.4rem 1.2rem; font-size: 0.85rem;">Apply Now</button>
+          </div>
+        </div>
+      `).join('');
+            lucide.createIcons();
+        }
+
+        renderJobs(jobs);
+
+        // Search and Filter logic
+        document.getElementById('jobSearch').addEventListener('input', filterJobs);
+        document.querySelectorAll('.filter-option input').forEach(input => {
+            input.addEventListener('change', filterJobs);
+        });
+
+        function filterJobs() {
+            const searchTerm = document.getElementById('jobSearch').value.toLowerCase();
+            const selectedTypes = Array.from(document.querySelectorAll('input[name="type"]:checked')).map(cb => cb.value);
+            const selectedCats = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(cb => cb.value);
+
+            const filtered = jobs.filter(job => {
+                const matchesSearch = job.title.toLowerCase().includes(searchTerm) || job.company.toLowerCase().includes(searchTerm);
+                const matchesType = selectedTypes.length === 0 || selectedTypes.includes(job.type);
+                const matchesCat = selectedCats.length === 0 || selectedCats.includes(job.category);
+                return matchesSearch && matchesType && matchesCat;
+            });
+
+            renderJobs(filtered);
+        }
+    </script>
+</body>
+
+</html>

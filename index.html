@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DYP JOBS | Your Ultimate Career Prep Hub</title>
+  <meta name="description"
+    content="One-stop platform for job listings, interview preparation, and company hiring insights.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <nav id="navbar">
+    <a href="index.html" class="logo">DYP JOBS.</a>
+    <ul class="nav-links">
+      <li><a href="jobs.html">Jobs</a></li>
+      <li><a href="prep.html">Preparation</a></li>
+      <li><a href="companies.html">Companies</a></li>
+      <li><a href="dsa.html">DSA Sheet</a></li>
+    </ul>
+    <div class="nav-actions" style="display: flex; align-items: center; gap: 1rem;">
+      <button id="theme-toggle" class="btn-outline"
+        style="padding: 0.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+        <i id="theme-icon" data-lucide="sun" style="width: 20px; height: 20px;"></i>
+      </button>
+      <button id="menu-btn" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <button id="authBtn" class="btn-cta" onclick="handleNavAuth()">Sign In</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Accelerate Your <br><span
+          style="background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Career
+          Journey</span></h1>
+      <p>Master technical interviews, explore the latest job openings, and learn the hiring secrets of top companies.
+        All in one place.</p>
+      <div class="hero-btns">
+        <a href="jobs.html" class="btn-cta">Browse Jobs</a>
+        <a href="prep.html" class="btn-outline">Start Prepping</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Explore Our Features</h2>
+        <p>Everything you need to land your dream job at top tech companies.</p>
+      </div>
+      <div class="grid">
+        <div class="card glass" onclick="location.href='jobs.html'">
+          <i data-lucide="briefcase"></i>
+          <h3>Job Portal</h3>
+          <p>Curated list of premium job opportunities. Filter by role, location, and salary to find your perfect fit.
+          </p>
+        </div>
+        <div class="card glass" onclick="location.href='prep.html'">
+          <i data-lucide="book-open"></i>
+          <h3>Prep Hub</h3>
+          <p>Comprehensive notes and practice problems for Aptitude, DSA, Technical subjects, and HR interviews.</p>
+        </div>
+        <div class="card glass" onclick="location.href='companies.html'">
+          <i data-lucide="building-2"></i>
+          <h3>Hiring Gems</h3>
+          <p>Unlock company-specific hiring patterns, exam syllabus, and eligibility criteria for over 50+ tech giants.
+          </p>
+        </div>
+        <div class="card glass" onclick="location.href='dsa.html'">
+          <i data-lucide="code-2"></i>
+          <h3>DSA Mastery</h3>
+          <p>A topic-wise structured sheet to master Data Structures and Algorithms with daily progress tracking.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section glass" style="margin-top: 4rem; padding: 4rem 2rem; text-align: center; border-radius: 0;">
+    <div class="logo" style="margin-bottom: 1.5rem;">DYP JOBS.</div>
+    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Empowering the next generation of tech talent.</p>
+    <div class="nav-links" style="display: flex; justify-content: center; margin-bottom: 2rem;">
+      <a href="jobs.html">Jobs</a>
+      <a href="prep.html">Prep</a>
+      <a href="companies.html">Companies</a>
+      <a href="dsa.html">DSA Sheet</a>
+    </div>
+    <p style="font-size: 0.8rem; color: var(--text-secondary);">© 2026 DYP JOBS. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | DYP JOBS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            /* Background decoration for login page specifically */
+        }
+
+        .login-bg-blob-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(60px);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .login-bg-blob-2 {
+            position: absolute;
+            bottom: -20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(80px);
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        .auth-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            perspective: 1000px;
+            z-index: 10;
+        }
+
+        .auth-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-header .logo {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .auth-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            width: 20px;
+            height: 20px;
+            transition: var(--transition);
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+        }
+
+        .auth-input:focus+i {
+            color: var(--accent-blue);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-footer a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Back navigation */
+        .back-nav {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            z-index: 20;
+        }
+
+        .back-nav:hover {
+            color: var(--text-primary);
+            transform: translateX(-5px);
+        }
+
+        /* Forms toggle animation */
+        #signup-form {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        #login-form {
+            transition: all 0.4s ease;
+        }
+
+        .fade-in {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-20px);
+            pointer-events: none;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Decor -->
+    <div class="login-bg-blob-1"></div>
+    <div class="login-bg-blob-2"></div>
+
+    <a href="index.html" class="back-nav">
+        <i data-lucide="arrow-left" style="width: 20px;"></i> Back to Home
+    </a>
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <!-- Login Form -->
+            <div id="login-form">
+                <div class="auth-header">
+                    <a href="index.html" class="logo">DYP JOBS.</a>
+                    <p>Welcome back! Please enter your details.</p>
+                </div>
+
+                <form onsubmit="handleAuth(event, 'login')">
+                    <div class="input-group">
+                        <input type="email" class="auth-input" placeholder="Email Address" required>
+                        <i data-lucide="mail"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" class="auth-input" placeholder="Password" required>
+                        <i data-lucide="lock"></i>
+                    </div>
+
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                        <label
+                            style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); cursor: pointer;">
+                            <input type="checkbox" style="accent-color: var(--accent-blue);"> Remember me
+                        </label>
+                        <a href="#" style="color: var(--accent-purple); text-decoration: none;">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-cta auth-btn">Sign In</button>
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account? <a onclick="toggleForm('signup')">Sign Up</a>
+                </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signup-form">
+                <div class="auth-header">
+                    <a href="index.html" class="logo">DYP JOBS.</a>
+                    <p>Create an account to start your journey.</p>
+                </div>
+
+                <form onsubmit="handleAuth(event, 'signup')">
+                    <div class="input-group">
+                        <input type="text" class="auth-input" placeholder="Full Name" required>
+                        <i data-lucide="user"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="email" class="auth-input" placeholder="Email Address" required>
+                        <i data-lucide="mail"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" class="auth-input" placeholder="Create Password" required>
+                        <i data-lucide="lock"></i>
+                    </div>
+
+                    <button type="submit" class="btn-cta auth-btn"
+                        style="background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));">Create
+                        Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a onclick="toggleForm('login')">Sign In</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+
+        function toggleForm(type) {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+
+            if (type === 'signup') {
+                loginForm.classList.add('fade-out');
+                setTimeout(() => {
+                    loginForm.style.display = 'none';
+                    signupForm.style.display = 'block';
+                    setTimeout(() => signupForm.classList.add('fade-in'), 50);
+                }, 300);
+            } else {
+                signupForm.classList.remove('fade-in');
+                setTimeout(() => {
+                    signupForm.style.display = 'none';
+                    loginForm.style.display = 'block';
+                    setTimeout(() => loginForm.classList.remove('fade-out'), 50);
+                }, 300);
+            }
+        }
+
+        function handleAuth(e, type) {
+            e.preventDefault();
+            // Mock authentication success
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerHTML = '<i data-lucide="loader" class="spin" style="width: 20px; animation: spin 1s linear infinite;"></i> Processing...';
+            lucide.createIcons();
+
+            setTimeout(() => {
+                // Set fake auth token in local storage
+                localStorage.setItem('dyp_auth', 'true');
+                window.location.href = 'index.html'; // Redirect home
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Topic-wise Sheet | Master Problem Solving</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .topic-section {
+            margin-bottom: 3rem;
+        }
+
+        .topic-section h3 {
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+        }
+
+        .problem-row {
+            display: grid;
+            grid-template-columns: 50px 1fr 150px 150px;
+            padding: 1rem;
+            border-radius: 8px;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .problem-row:hover {
+            background: var(--glass-bg);
+        }
+
+        .problem-row.completed {
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+
+        .progress-sticky {
+            position: sticky;
+            top: 100px;
+            z-index: 100;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .progress-bar-container {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar" class="scrolled">
+        <a href="index.html" class="logo">DYP JOBS.</a>
+        <ul class="nav-links">
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="prep.html">Preparation</a></li>
+            <li><a href="companies.html">Companies</a></li>
+            <li><a href="dsa.html" class="active">DSA Sheet</a></li>
+        </ul>
+        <div class="nav-actions" style="display: flex; align-items: center; gap: 1rem;">
+            <button id="theme-toggle" class="btn-outline"
+                style="padding: 0.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i id="theme-icon" data-lucide="sun" style="width: 20px; height: 20px;"></i>
+            </button>
+            <button id="menu-btn" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+            <button id="authBtn" class="btn-cta" onclick="handleNavAuth()">Sign In</button>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>75 Days DSA Mastery</h2>
+            <p>A structured approach to mastering Data Structures & Algorithms.</p>
+        </div>
+
+        <div class="progress-sticky glass">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span>Your Overall Progress</span>
+                <span id="progressText">0% Completed (0/25)</span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <div id="dsaContent">
+            <!-- DSA topics and problems will be injected here -->
+        </div>
+    </main>
+
+    <footer class="section glass" style="margin-top: 4rem; padding: 4rem 2rem; text-align: center; border-radius: 0;">
+        <div class="logo" style="margin-bottom: 1.5rem;">DYP JOBS.</div>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Empowering the next generation of tech talent.</p>
+        <div class="nav-links" style="display: flex; justify-content: center; margin-bottom: 2rem;">
+            <a href="jobs.html">Jobs</a>
+            <a href="prep.html">Prep</a>
+            <a href="companies.html">Companies</a>
+            <a href="dsa.html">DSA Sheet</a>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-secondary);">© 2026 DYP JOBS. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dsa-data.js"></script>
+    <script>
+        lucide.createIcons();
+
+        let progress = JSON.parse(localStorage.getItem('dsaProgress')) || {};
+
+        function renderDSA() {
+            const container = document.getElementById('dsaContent');
+            if (container) {
+                let html = '';
+                dsaData.forEach(section => {
+                    html += `
+            <div class="topic-section">
+              <h3>${section.topic}</h3>
+              <div class="problem-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                ${section.problems.map(p => `
+                  <div class="problem-row glass ${progress[p.id] ? 'completed' : ''}" id="row-${p.id}" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 250px;">
+                        <input type="checkbox" ${progress[p.id] ? 'checked' : ''} onchange="toggleProgress('${p.id}')" style="accent-color: var(--accent-cyan); width: 18px; height: 18px; cursor: pointer;">
+                        <span style="background: rgba(255,255,255,0.1); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap;">${p.day}</span>
+                        <span style="font-weight: 500; font-size: 1rem; color: var(--text-primary);">${p.title}</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <span class="job-badge" style="background: ${getDiffColor(p.difficulty)}15; color: ${getDiffColor(p.difficulty)}; border: 1px solid ${getDiffColor(p.difficulty)}40; min-width: 80px; text-align: center;">${p.difficulty}</span>
+                        <a href="${p.link}" target="_blank" style="color: var(--accent-cyan); font-size: 0.95rem; display: flex; align-items: center; gap: 0.3rem; text-decoration: none; font-weight: 500;">
+                            Solve <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+                        </a>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+                });
+                container.innerHTML = html;
+                updateProgressBar();
+                lucide.createIcons();
+            }
+        }
+
+        function getDiffColor(diff) {
+            if (diff === 'Easy') return '#10b981';
+            if (diff === 'Medium') return '#f59e0b';
+            return '#ef4444';
+        }
+
+        function toggleProgress(id) {
+            progress[id] = !progress[id];
+            localStorage.setItem('dsaProgress', JSON.stringify(progress));
+
+            const row = document.getElementById(`row-${id}`);
+            if (row) {
+                if (progress[id]) {
+                    row.classList.add('completed');
+                } else {
+                    row.classList.remove('completed');
+                }
+            }
+
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const total = dsaData.flatMap(s => s.problems).length;
+            const completed = Object.values(progress).filter(v => v === true).length;
+            const percentage = Math.round((completed / total) * 100);
+
+            const bar = document.getElementById('progressBar');
+            const text = document.getElementById('progressText');
+            if (bar) bar.style.width = `${percentage}%`;
+            if (text) text.innerText = `${percentage}% Completed (${completed}/${total} Days)`;
+        }
+
+        renderDSA();
+    </script>
+</body>
+
+</html>

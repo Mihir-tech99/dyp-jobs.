@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DYP JOBS | Master Your Interviews</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav id="navbar" class="scrolled">
+        <a href="index.html" class="logo">DYP JOBS.</a>
+        <ul class="nav-links">
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="prep.html" class="active">Preparation</a></li>
+            <li><a href="companies.html">Companies</a></li>
+            <li><a href="dsa.html">DSA Sheet</a></li>
+        </ul>
+        <div class="nav-actions" style="display: flex; align-items: center; gap: 1rem;">
+            <button id="theme-toggle" class="btn-outline"
+                style="padding: 0.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i id="theme-icon" data-lucide="sun" style="width: 20px; height: 20px;"></i>
+            </button>
+            <button id="menu-btn" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+            <button id="authBtn" class="btn-cta" onclick="handleNavAuth()">Sign In</button>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Preparation Hub</h2>
+            <p>Select a category to start your preparation journey.</p>
+        </div>
+
+        <div class="grid" style="margin-top: 2rem;">
+            <div class="card glass" onclick="showContent('aptitude')">
+                <i data-lucide="calculator"></i>
+                <h3>Aptitude</h3>
+                <p>Quantitative, Logical Reasoning, and Verbal Ability practice.</p>
+            </div>
+            <div class="card glass" onclick="showContent('dsa')">
+                <i data-lucide="binary"></i>
+                <h3>DSA Notes</h3>
+                <p>Core Data Structures and Algorithms simplified with examples.</p>
+            </div>
+            <div class="card glass" onclick="showContent('technical')">
+                <i data-lucide="cpu"></i>
+                <h3>Technical</h3>
+                <p>OS, DBMS, CN, and System Design concepts for interviews.</p>
+            </div>
+            <div class="card glass" onclick="showContent('hr')">
+                <i data-lucide="users"></i>
+                <h3>HR & Soft Skills</h3>
+                <p>Common HR questions and tips for behavioral interviews.</p>
+            </div>
+        </div>
+
+        <div id="contentDisplay" class="glass"
+            style="margin-top: 4rem; padding: 3rem; border-radius: 20px; display: none;">
+            <div id="textContent">
+                <!-- Dynamic content will be injected here -->
+            </div>
+            <button class="btn-outline" style="margin-top: 2rem;"
+                onclick="document.getElementById('contentDisplay').style.display = 'none'">Close Prep Guide</button>
+        </div>
+
+        <!-- Quiz Modal Area -->
+        <div id="quizModal" class="glass" style="margin-top: 4rem; padding: 3rem; border-radius: 20px; display: none;">
+            <!-- Quiz Selection View -->
+            <div id="quizSelection">
+                <h2 style="margin-bottom: 1.5rem; color: var(--accent-purple);">Math Practice Sets</h2>
+                <p style="margin-bottom: 2rem; color: var(--text-secondary);">Select a set to begin. Each set contains 5
+                    quantitative aptitude questions.</p>
+                <div id="quizSetsList" class="grid"
+                    style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <!-- JS will inject set cards here -->
+                </div>
+                <button class="btn-outline" style="margin-top: 2rem;" onclick="closeQuizModal()">Back to Prep</button>
+            </div>
+
+            <!-- Active Quiz View -->
+            <div id="activeQuiz" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 id="quizTitle" style="color: var(--accent-purple);">Set 1</h2>
+                    <span id="quizProgress"
+                        style="font-weight: 600; background: var(--bg-hover); padding: 0.5rem 1rem; border-radius: 20px;">1/5</span>
+                </div>
+
+                <div id="questionContainer"
+                    style="background: var(--bg-hover); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--accent-blue);">
+                    <h3 id="questionText" style="font-size: 1.2rem; margin-bottom: 1.5rem; line-height: 1.5;">Question
+                        text goes here</h3>
+                    <div id="optionsList" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <!-- JS will inject options here -->
+                    </div>
+                </div>
+
+                <!-- Explanation Area (hidden until answer is checked) -->
+                <div id="explanationBox"
+                    style="display: none; background: rgba(43, 88, 118, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 4px solid var(--accent-green);">
+                    <p style="font-weight: bold; margin-bottom: 0.5rem;" id="explanationStatus">Correct!</p>
+                    <p id="explanationText" style="line-height: 1.6;"></p>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button id="btnCheckAnswer" class="btn-cta" onclick="checkAnswer()">Submit Answer</button>
+                    <button id="btnNextQuestion" class="btn-outline" style="display: none;"
+                        onclick="nextQuestion()">Next Question</button>
+                    <button id="btnFinishQuiz" class="btn-cta" style="display: none;" onclick="finishQuiz()">Finish
+                        Set</button>
+                    <button class="btn-outline" style="margin-left: auto;" onclick="returnToSelection()">Quit
+                        Set</button>
+                </div>
+            </div>
+
+            <!-- Quiz Results View -->
+            <div id="quizResults" style="display: none; text-align: center; padding: 2rem 0;">
+                <h2 style="color: var(--accent-purple); margin-bottom: 1rem;">Set Completed!</h2>
+                <div
+                    style="font-size: 4rem; font-weight: 800; margin: 1.5rem 0; background: -webkit-linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    <span id="scoreDisplay">0</span>/5
+                </div>
+                <p id="scoreMessage" style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2.5rem;">
+                    Great job! Keep practicing to improve your speed.</p>
+                <button class="btn-cta" onclick="returnToSelection()">Try Another Set</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="section glass" style="margin-top: 4rem; padding: 4rem 2rem; text-align: center; border-radius: 0;">
+        <div class="logo" style="margin-bottom: 1.5rem;">DYP JOBS.</div>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Empowering the next generation of tech talent.</p>
+        <div class="nav-links" style="display: flex; justify-content: center; margin-bottom: 2rem;">
+            <a href="jobs.html">Jobs</a>
+            <a href="prep.html">Prep</a>
+            <a href="companies.html">Companies</a>
+            <a href="dsa.html">DSA Sheet</a>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-secondary);">© 2026 DYP JOBS. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/quiz-data.js"></script>
+    <script>
+        lucide.createIcons();
+
+        const prepData = {
+            aptitude: {
+                title: 'Aptitude & Logical Reasoning',
+                content: `
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent-purple); font-size: 1.5rem; margin-bottom: 1rem;">1. Quantitative Aptitude</h3>
+            <p>Mastering numerical problem-solving skills is crucial for clearing the first round of most technical interviews.</p>
+            
+            <div style="margin-top: 1.5rem;">
+                <strong>Key Concept: Time and Work</strong>
+                <p>If A can do a piece of work in 'n' days, then A's 1 day's work = 1/n.</p>
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px; margin-top: 0.8rem; border-left: 4px solid var(--accent-blue);">
+                    <p style="margin: 0; font-size: 0.95rem; color: var(--text-primary); font-weight: 600;">Example:</p>
+                    <p style="margin: 0.5rem 0 0.8rem 0; font-size: 0.95rem;">A can do a work in 15 days and B in 20 days. If they work on it together for 4 days, then the fraction of the work that is left is:</p>
+                    <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-secondary);">
+                        <li>A's 1 day work = 1/15, B's 1 day work = 1/20</li>
+                        <li>(A + B)'s 1 day work = 1/15 + 1/20 = 7/60</li>
+                        <li>Work done in 4 days = 4 * (7/60) = 7/15</li>
+                    </ul>
+                    <p style="margin: 0.8rem 0 0 0; font-size: 0.95rem;">Remaining Work = 1 - 7/15 = <strong style="color: var(--accent-blue);">8/15</strong>.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <strong>Key Concept: Permutation & Combination</strong>
+                <p>Permutation refers to the arrangement of objects, while combination refers to the selection of objects.</p>
+                <div style="background: rgba(43, 88, 118, 0.1); padding: 1.2rem; border-radius: 8px; margin-top: 0.8rem; font-family: monospace;">
+                    <div>Permutation: <sup>n</sup>P<sub>r</sub> = n! / (n-r)!</div>
+                    <div style="margin-top: 0.5rem">Combination: <sup>n</sup>C<sub>r</sub> = n! / [r! * (n-r)!]</div>
+                </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent-purple); font-size: 1.5rem; margin-bottom: 1rem;">2. Logical Reasoning</h3>
+            <p>Evaluates your ability to recognize patterns, sequences, and relationships.</p>
+
+            <div style="margin-top: 1.5rem;">
+                <strong>Pattern Recognition: Number Series</strong>
+                <p>Identify the hidden pattern in the given series of numbers.</p>
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px; margin-top: 0.8rem; border-left: 4px solid var(--accent-purple);">
+                    <p style="margin: 0; font-size: 0.95rem; color: var(--text-primary); font-weight: 600;">Question:</p>
+                    <p style="margin: 0.5rem 0 0.8rem 0; font-size: 0.95rem;">Find the missing number: 2, 6, 12, 20, 30, ?</p>
+                    <hr style="border-color: rgba(255,255,255,0.1); margin: 0.8rem 0;" />
+                    <p style="margin: 0 0 0.3rem 0; font-size: 0.9rem;"><em>Logic 1:</em> Differences are 4, 6, 8, 10. Next difference should be 12. So, 30 + 12 = <strong style="color: var(--accent-purple);">42</strong>.</p>
+                    <p style="margin: 0; font-size: 0.9rem;"><em>Logic 2:</em> n² + n. For n=1: 2, n=2: 6, n=3: 12, n=4: 20, n=5: 30, n=6: <strong style="color: var(--accent-purple);">42</strong>.</p>
+                </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent-purple); font-size: 1.5rem; margin-bottom: 1rem;">3. Verbal Ability</h3>
+            <p>Tests grammar, vocabulary, and reading comprehension skills.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px;">
+                    <strong>Comprehension</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">Skimming, scanning, and inferring conclusions from complex passages.</p>
+                </div>
+                <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px;">
+                    <strong>Grammar</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">Subject-Verb agreement, tense consistency, and modifier placement.</p>
+                </div>
+                <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px;">
+                    <strong>Vocabulary</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">Synonyms, antonyms, idioms, and contextual word usage.</p>
+                </div>
+            </div>
+          </div>
+          
+          <div style="text-align: center; margin-top: 3rem;">
+              <button class="btn-cta" onclick="openQuizModal()" style="padding: 1rem 2rem; font-size: 1.1rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);">
+                  Start Practice Test
+              </button>
+              <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">15 Practice Sets Available</p>
+          </div>
+        `
+            },
+            dsa: {
+                title: 'DSA Comprehensive Notes',
+                content: `
+          <div style="margin-bottom: 2rem;">
+            <h3>1. Arrays & Strings</h3>
+            <p>Arrays are contiguous blocks of memory. Strings are character arrays. They are fundamental for storing collections of items.</p>
+            <div style="margin-top: 1rem;">
+                <strong>Key Pattern: Two Pointers</strong>
+                <p>Used for searching pairs in a sorted array or reversing elements.</p>
+<pre><code>// Example: Reverse a String
+function reverseString(s) {
+    let left = 0, right = s.length - 1;
+    while (left < right) {
+        let temp = s[left];
+        s[left] = s[right];
+        s[right] = temp;
+        left++; right--;
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3>2. Linked Lists</h3>
+            <p>A linear data structure consisting of nodes, where each node points to the next. Excellent for dynamic memory allocation.</p>
+            <div style="margin-top: 1rem;">
+                <strong>Key Pattern: Fast & Slow Pointers (Tortoise & Hare)</strong>
+                <p>Used to find the middle of a list or detect cycles.</p>
+<pre><code>// Example: Detect Cycle in a Linked List
+function hasCycle(head) {
+    let slow = head, fast = head;
+    while (fast && fast.next) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow === fast) return true;
+    }
+    return false;
+}</code></pre>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3>3. Trees & Graphs</h3>
+            <p>Non-linear structures. Trees represent hierarchical data. Graphs represent networks.</p>
+            <div style="margin-top: 1rem;">
+                <strong>Key Details: Graph Traversal (BFS/DFS)</strong>
+                <p>Depth-First Search (DFS) uses a stack (or recursion), while Breadth-First Search (BFS) uses a queue.</p>
+<pre><code>// Example: Tree DFS (Inorder Traversal)
+function inorderTraversal(root) {
+    const result = [];
+    function traverse(node) {
+        if (!node) return;
+        traverse(node.left);
+        result.push(node.val);
+        traverse(node.right);
+    }
+    traverse(root);
+    return result;
+}</code></pre>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3>4. Dynamic Programming (DP)</h3>
+            <p>An optimization technique that solves complex problems by breaking them down into simpler overlapping subproblems.</p>
+            <div style="margin-top: 1rem;">
+                <strong>Key Concept: Memoization (Top-Down)</strong>
+                <p>Cache the results of expensive function calls and return the cached result when the same inputs occur again.</p>
+<pre><code>// Example: Fibonacci with Memoization
+function fib(n, memo = {}) {
+    if (n in memo) return memo[n];
+    if (n <= 1) return n;
+    memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+    return memo[n];
+}</code></pre>
+            </div>
+          </div>
+        `
+            },
+            technical: {
+                title: 'Technical Concepts',
+                content: `
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent-purple); font-size: 1.5rem; margin-bottom: 1rem;">1. Database Management Systems (DBMS) & SQL</h3>
+            <p>Core concepts of how applications store, query, and structure data efficiently.</p>
+            
+            <div style="margin-top: 1.5rem; background: rgba(108, 92, 231, 0.1); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--accent-purple);">
+                <strong style="font-size: 1.1rem; color: var(--text-primary);">SQL vs NoSQL</strong>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.8rem;">
+                    <div style="flex: 1; min-width: 250px; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: var(--accent-purple);">SQL (Relational)</strong>
+                        <ul style="margin: 0.5rem 0 0 0; font-size: 0.9rem; padding-left: 1.2rem; color: var(--text-secondary);">
+                            <li>Structured schema (Tables, Rows, Columns)</li>
+                            <li>Vertically scalable (add more RAM to server)</li>
+                            <li>Strict ACID properties; ideal for transactions</li>
+                            <li>E.g., MySQL, PostgreSQL, Oracle</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: var(--accent-blue);">NoSQL (Non-Relational)</strong>
+                        <ul style="margin: 0.5rem 0 0 0; font-size: 0.9rem; padding-left: 1.2rem; color: var(--text-secondary);">
+                            <li>Dynamic schema (Documents, Key-Value)</li>
+                            <li>Horizontally scalable (add more servers)</li>
+                            <li>BASE properties; eventual consistency</li>
+                            <li>E.g., MongoDB, Redis, Cassandra</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                <!-- Joins Section -->
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="font-size: 1.1rem; color: var(--accent-blue);">SQL JOINs</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">Used to combine rows from two or more tables based on a related column.</p>
+                    <ul style="margin: 0.8rem 0 0 0; font-size: 0.9rem; padding-left: 1.2rem; color: var(--text-primary);">
+                        <li><strong>INNER JOIN:</strong> Returns records with matching values in both tables.</li>
+                        <li><strong>LEFT JOIN:</strong> Returns all records from the left table, and matched ones from right.</li>
+                        <li><strong>RIGHT JOIN:</strong> Returns all from right, matched from left.</li>
+                        <li><strong>FULL JOIN:</strong> Returns all records when a match in either exists.</li>
+                    </ul>
+                </div>
+                
+                <!-- Normalization Section -->
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="font-size: 1.1rem; color: var(--accent-green);">Normalization Forms</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">Organizing data to reduce redundancy and improve data integrity.</p>
+                    <ul style="margin: 0.8rem 0 0 0; font-size: 0.9rem; padding-left: 1.2rem; color: var(--text-primary);">
+                        <li><strong>1NF:</strong> Atomic (indivisible) values; unique rows.</li>
+                        <li><strong>2NF:</strong> 1NF + No partial dependencies on primary key.</li>
+                        <li><strong>3NF:</strong> 2NF + No transitive dependencies (non-key relies on non-key).</li>
+                        <li><strong>BCNF:</strong> Stricter 3NF; every determinant is a candidate key.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Transactions and Keys -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #ff9f43;">
+                    <strong style="font-size: 1.1rem;">ACID Transactions</strong>
+                    <ul style="margin: 0.8rem 0 0 0; font-size: 0.9rem; padding-left: 1.2rem; color: var(--text-secondary);">
+                        <li><strong>Atomicity:</strong> All or nothing execution.</li>
+                        <li><strong>Consistency:</strong> Database remains in a valid state.</li>
+                        <li><strong>Isolation:</strong> Concurrent transactions run independently.</li>
+                        <li><strong>Durability:</strong> Once committed, data is persistently saved.</li>
+                    </ul>
+                </div>
+                
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--accent-purple);">
+                    <strong style="font-size: 1.1rem;">Keys & Indexes</strong>
+                    <ul style="margin: 0.8rem 0 0 0; font-size: 0.9rem; padding-left: 1.2rem; color: var(--text-secondary);">
+                        <li><strong>Primary Key:</strong> Uniquely identifies each record (NOT NULL + UNIQUE).</li>
+                        <li><strong>Foreign Key:</strong> Links one table to the primary key of another.</li>
+                        <li><strong>Indexing:</strong> Data structures (like B-Trees) that drastically speed up data retrieval (<code>SELECT</code> limit bottlenecks), but add overhead to <code>INSERT</code>/<code>UPDATE</code> tasks.</li>
+                    </ul>
+                </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent-blue); font-size: 1.5rem; margin-bottom: 1rem;">2. Operating Systems (OS)</h3>
+            <p>How software interacts with the underlying hardware resources.</p>
+
+            <div style="margin-top: 1.5rem; background: rgba(43, 88, 118, 0.1); padding: 1.5rem; border-radius: 12px;">
+                <strong style="font-size: 1.1rem;">Threads vs Processes</strong>
+                <p style="margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.6;">
+                    A <strong>Process</strong> is a program in execution with its own memory space. A <strong>Thread</strong> is a lightweight process that shares memory with other threads in the same process.<br/>
+                    <em>Context switching between threads is faster than processes.</em>
+                </p>
+                
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 1rem 0;" />
+                
+                <strong style="font-size: 1.1rem;">Deadlocks</strong>
+                <p style="margin-top: 0.5rem; font-size: 0.95rem;">Occurs when multiple processes are blocked, each waiting for a resource held by another. <br/><strong>Conditions:</strong> Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait.</p>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent-green); font-size: 1.5rem; margin-bottom: 1rem;">3. Computer Networks (CN)</h3>
+            <p>How data is transmitted reliably across computers.</p>
+            
+            <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--bg-hover); border-radius: 12px; border-left: 4px solid var(--accent-green);">
+                <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <strong>TCP vs UDP</strong>
+                        <ul style="margin: 0.5rem 0 0 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-secondary);">
+                            <li><strong>TCP:</strong> Connection-oriented, reliable, orders packets (e.g., HTTP, SSH). Uses 3-way handshake.</li>
+                            <li><strong>UDP:</strong> Connectionless, fast, no guarantee of delivery (e.g., Video Streaming, Gaming).</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <strong>OSI Model Layers</strong>
+                        <ol style="margin: 0.5rem 0 0 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-secondary);">
+                            <li>Application (HTTP/FTP)</li>
+                            <li>Presentation (SSL/TLS)</li>
+                            <li>Session</li>
+                            <li>Transport (TCP/UDP)</li>
+                            <li>Network (IP, Routing)</li>
+                            <li>Data Link (MAC)</li>
+                            <li>Physical (Cables)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h3 style="color: #ff9f43; font-size: 1.5rem; margin-bottom: 1rem;">4. System Design Basics</h3>
+            <p>Architecting scalable and highly available systems.</p>
+            
+            <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div style="background: var(--bg-hover); padding: 1.2rem; border-radius: 8px;">
+                    <strong style="color: #ff9f43;">Load Balancing</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">Distributes incoming traffic across multiple servers to ensure no single server becomes overwhelmed.</p>
+                </div>
+                <div style="background: var(--bg-hover); padding: 1.2rem; border-radius: 8px;">
+                    <strong style="color: #ff9f43;">Caching</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">Storing frequently accessed data in memory (like Redis or Memcached) to reduce database load and latency.</p>
+                </div>
+                <div style="background: var(--bg-hover); padding: 1.2rem; border-radius: 8px;">
+                    <strong style="color: #ff9f43;">CAP Theorem</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">A distributed data store can only simultaneously provide two out of three guarantees: Consistency, Availability, Partition Tolerance.</p>
+                </div>
+            </div>
+          </div>
+        `
+            },
+            hr: {
+                title: 'HR & Behavioral Interview Guide',
+                content: `
+          <div style="margin-bottom: 2rem;">
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Behavioral interviews assess how you handle professional situations. The key is to prepare structured, authentic stories.</p>
+
+            <div style="background: rgba(46, 213, 115, 0.1); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--accent-green); margin-bottom: 2rem;">
+                <h3 style="color: var(--accent-green); font-size: 1.3rem; margin-bottom: 1rem;"><i data-lucide="star" style="width:18px; height:18px; margin-right:8px; display:inline-block; vertical-align:text-bottom;"></i> The STAR Method</h3>
+                <p style="font-size: 0.95rem; margin-bottom: 1rem;">Whenever asked a behavioral question (e.g., "Tell me about a time when..."), structure your answer using this framework:</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: var(--text-primary);">Situation (S)</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.3rem;">Set the scene and context. Keep it brief.</p>
+                    </div>
+                    <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: var(--text-primary);">Task (T)</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.3rem;">Describe your specific challenge or responsibility.</p>
+                    </div>
+                    <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: var(--text-primary);">Action (A)</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.3rem;">Detail the exact steps <em>you</em> took. (Focus on 'I', not 'We')</p>
+                    </div>
+                    <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px;">
+                        <strong style="color: var(--text-primary);">Result (R)</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.3rem;">Share the positive outcome, using metrics if possible.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: var(--accent-purple); font-size: 1.4rem; margin-bottom: 1.5rem;">Common HR Questions</h3>
+
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <!-- Q1 -->
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="font-size: 1.1rem; color: var(--accent-purple);">1. "Tell me about yourself."</strong>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.8rem; line-height: 1.6;">
+                        <strong>The Goal:</strong> The interviewer wants a brief, chronological overview of your professional journey, focusing on highlights relevant to the role. <br/><br/>
+                        <strong>How to framework it (Present-Past-Future):</strong>
+                        <ul style="margin: 0.5rem 0 0 0; font-size: 0.9rem; padding-left: 1.2rem; color: var(--text-primary);">
+                            <li><strong>Present:</strong> "Currently, I am a software engineering student at DYP specializing in full-stack development..."</li>
+                            <li><strong>Past:</strong> "Over the past year, I interned at XYZ Corp where I built a React application that reduced load times by 20%..."</li>
+                            <li><strong>Future:</strong> "I'm looking to explicitly bring my passion for interactive web tools to this role because..."</li>
+                        </ul>
+                    </p>
+                </div>
+
+                <!-- Q2 -->
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="font-size: 1.1rem; color: var(--accent-blue);">2. "What is your greatest weakness?"</strong>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.8rem; line-height: 1.6;">
+                        <strong>The Goal:</strong> To assess self-awareness and your proactive mindset toward self-improvement. Never say "I'm a perfectionist" or "I work too hard."<br/><br/>
+                        <strong>Example Strategy:</strong> Choose a real, treatable weakness that isn't a core requirement for the job, and immediately follow up with what you are doing to fix it.
+                        <br/><em>Example: "I sometimes struggle with delegating tasks because I prefer hands-on coding. However, during my final year project, I started using Trello to actively assign tasks to group members, which drastically improved our team throughput."</em>
+                    </p>
+                </div>
+
+                <!-- Q3 -->
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="font-size: 1.1rem; color: #ff9f43;">3. "Why do you want to work here?"</strong>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.8rem; line-height: 1.6;">
+                        <strong>The Goal:</strong> Proving you did your research and have values aligning with the company.<br/><br/>
+                        <strong>How to answer:</strong> Mention specific aspects of their recent projects, tech stack, or company culture. Connect their goals to your personal career trajectory. 
+                    </p>
+                </div>
+                
+                <!-- Q4 -->
+                <div style="background: var(--bg-hover); padding: 1.5rem; border-radius: 12px;">
+                    <strong style="font-size: 1.1rem; color: var(--accent-green);">4. "Do you have any questions for me?"</strong>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.8rem; line-height: 1.6;">
+                        <strong>The Goal:</strong> Displaying curiosity and engagement. Always have at least two questions prepared.<br/>
+                        <strong>Great questions to ask:</strong>
+                        <ul style="margin: 0.5rem 0 0 0; font-size: 0.9rem; padding-left: 1.2rem; color: var(--text-primary);">
+                            <li><em>"What does a typical day look like for someone in this role?"</em></li>
+                            <li><em>"What is the most challenging aspect of this position?"</em></li>
+                            <li><em>"Can you tell me about the team I’d be working with?"</em></li>
+                        </ul>
+                    </p>
+                </div>
+            </div>
+          </div>
+        `
+            }
+        };
+
+        function showContent(category) {
+            const display = document.getElementById('contentDisplay');
+            const text = document.getElementById('textContent');
+            const data = prepData[category];
+            const quizModal = document.getElementById('quizModal');
+
+            quizModal.style.display = 'none';
+
+            text.innerHTML = `
+        <h2 style="margin-bottom: 1.5rem; color: var(--accent-blue);">${data.title}</h2>
+        <div style="font-size: 1.1rem; line-height: 1.8;">${data.content}</div>
+      `;
+
+            display.style.display = 'block';
+            display.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // --- Quiz Application Logic ---
+        let currentSet = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        function openQuizModal() {
+            document.getElementById('contentDisplay').style.display = 'none';
+            const modal = document.getElementById('quizModal');
+            modal.style.display = 'block';
+
+            // Render the set list
+            const setList = document.getElementById('quizSetsList');
+            setList.innerHTML = '';
+
+            if (window.quizData && window.quizData.length > 0) {
+                window.quizData.forEach((set, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'card glass';
+                    card.style.cursor = 'pointer';
+                    card.style.padding = '1.5rem';
+                    card.innerHTML = `
+                        <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">${set.title}</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">5 Questions • Quantitative</p>
+                        <button class="btn-outline" style="width: 100%; padding: 0.5rem;">Start Set</button>
+                    `;
+                    card.onclick = () => startSet(index);
+                    setList.appendChild(card);
+                });
+            } else {
+                setList.innerHTML = '<p>Quiz data not found. Please ensure quiz-data.js is loaded.</p>';
+            }
+
+            modal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            returnToSelection();
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quizModal').style.display = 'none';
+            document.getElementById('contentDisplay').style.display = 'block';
+        }
+
+        function returnToSelection() {
+            document.getElementById('quizSelection').style.display = 'block';
+            document.getElementById('activeQuiz').style.display = 'none';
+            document.getElementById('quizResults').style.display = 'none';
+        }
+
+        function startSet(index) {
+            currentSet = window.quizData[index];
+            currentQuestionIndex = 0;
+            score = 0;
+
+            document.getElementById('quizSelection').style.display = 'none';
+            document.getElementById('quizResults').style.display = 'none';
+            document.getElementById('activeQuiz').style.display = 'block';
+
+            document.getElementById('quizTitle').innerText = currentSet.title;
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const q = currentSet.questions[currentQuestionIndex];
+
+            document.getElementById('quizProgress').innerText = `${currentQuestionIndex + 1}/${currentSet.questions.length}`;
+            document.getElementById('questionText').innerText = `Q${currentQuestionIndex + 1}. ${q.q}`;
+
+            const optionsList = document.getElementById('optionsList');
+            optionsList.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const optBtn = document.createElement('div');
+                optBtn.style.padding = '1rem 1.5rem';
+                optBtn.style.border = '1px solid rgba(255,255,255,0.1)';
+                optBtn.style.borderRadius = '8px';
+                optBtn.style.cursor = 'pointer';
+                optBtn.style.transition = 'all 0.3s ease';
+                optBtn.innerText = opt;
+
+                optBtn.onclick = () => selectOption(idx, optBtn);
+                optionsList.appendChild(optBtn);
+            });
+
+            // Reset UI state
+            document.getElementById('explanationBox').style.display = 'none';
+            document.getElementById('btnCheckAnswer').style.display = 'block';
+            document.getElementById('btnNextQuestion').style.display = 'none';
+            document.getElementById('btnFinishQuiz').style.display = 'none';
+        }
+
+        function selectOption(index, element) {
+            // Can't change answer after checking
+            if (document.getElementById('explanationBox').style.display === 'block') return;
+
+            selectedOption = index;
+
+            const options = document.getElementById('optionsList').children;
+            for (let i = 0; i < options.length; i++) {
+                options[i].style.background = 'transparent';
+                options[i].style.borderColor = 'rgba(255,255,255,0.1)';
+            }
+
+            element.style.background = 'rgba(108, 92, 231, 0.2)';
+            element.style.borderColor = 'var(--accent-purple)';
+        }
+
+        function checkAnswer() {
+            if (selectedOption === null) {
+                alert("Please select an answer first.");
+                return;
+            }
+
+            const q = currentSet.questions[currentQuestionIndex];
+            const options = document.getElementById('optionsList').children;
+            const isCorrect = (selectedOption === q.correct);
+
+            if (isCorrect) score++;
+
+            // Highlight answers
+            for (let i = 0; i < options.length; i++) {
+                if (i === q.correct) {
+                    options[i].style.background = 'rgba(46, 213, 115, 0.2)';
+                    options[i].style.borderColor = 'var(--accent-green)';
+                } else if (i === selectedOption && !isCorrect) {
+                    options[i].style.background = 'rgba(255, 71, 87, 0.2)';
+                    options[i].style.borderColor = '#ff4757';
+                }
+            }
+
+            // Show explanation
+            const expBox = document.getElementById('explanationBox');
+            const expStatus = document.getElementById('explanationStatus');
+            const expText = document.getElementById('explanationText');
+
+            expBox.style.display = 'block';
+            expText.innerText = q.explanation;
+
+            if (isCorrect) {
+                expBox.style.borderLeftColor = 'var(--accent-green)';
+                expStatus.innerText = 'Correct!';
+                expStatus.style.color = 'var(--accent-green)';
+            } else {
+                expBox.style.borderLeftColor = '#ff4757';
+                expStatus.innerText = 'Incorrect';
+                expStatus.style.color = '#ff4757';
+            }
+
+            // Update buttons
+            document.getElementById('btnCheckAnswer').style.display = 'none';
+
+            if (currentQuestionIndex < currentSet.questions.length - 1) {
+                document.getElementById('btnNextQuestion').style.display = 'block';
+            } else {
+                document.getElementById('btnFinishQuiz').style.display = 'block';
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function finishQuiz() {
+            document.getElementById('activeQuiz').style.display = 'none';
+            document.getElementById('quizResults').style.display = 'block';
+
+            document.getElementById('scoreDisplay').innerText = score;
+
+            const msg = document.getElementById('scoreMessage');
+            if (score === 5) msg.innerText = "Perfect score! Outstanding performance.";
+            else if (score >= 3) msg.innerText = "Good job! Keep practicing to secure full marks.";
+            else msg.innerText = "Keep practicing. Review the explanations to understand the concepts better.";
+        }
+    </script>
+</body>
+
+</html>
